@@ -5,6 +5,9 @@ const samples=[
 let current=0
 const done=[false,false,false]
 function update(){
+ const count=done.filter(Boolean).length
+ $('progress').style.setProperty('--progress',count*100/3+'%')
+ $('progress').ariaLabel=count+tr('개 처리됨| reviewed')
  $('list').replaceChildren()
  samples.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=tr(name)+(done[i]?(i===2?' …':' ✓'):'');b.setAttribute('aria-pressed',i===current);b.onclick=()=>{current=i;$('source').open=true;update();$('list').children[i].focus({preventScroll:true})};$('list').append(b)})
  const [cat,q,a,doc,quote,owner]=samples[current],gap=current===2,ok=done[current]
